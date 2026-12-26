@@ -49,7 +49,7 @@ macOS 菜单栏风扇控制小工具，为 Apple Silicon 打造。纯 Swift + C�
 
 ```sh
 zsh scripts/build.sh            # 编译并生成 build/MiniFan.app
-zsh scripts/package_dmg.sh      # 打包 dist/MiniFan-0.1.0.dmg
+zsh scripts/package_dmg.sh      # 打包 dist/MiniFan-0.1.1.dmg
 ```
 
 源码结构：

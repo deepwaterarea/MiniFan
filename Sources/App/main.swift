@@ -95,12 +95,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         case .quiet, .performance:
             guard let curve = config.curve(for: config.profile) else { return }
-            if sample.controlTemp > coolAnchor { coolAnchor = sample.controlTemp }
-            var desired = fan.computeTarget(temp: sample.controlTemp, curve: curve, state: state)
-            // 降温滞回：回落到最近高温点 2.5°C 以下才允许降速
-            if let held = holdingRPM, desired < held, sample.controlTemp > coolAnchor - 2.5 {
-                desired = held
+            // 滞回：升温时锚点跟着涨；降温要跌破锚点 2.5°C 才把锚点放下来
+            if coolAnchor == 0 || sample.controlTemp >= coolAnchor {
+                coolAnchor = sample.controlTemp
+            } else if sample.controlTemp <= coolAnchor - 2.5 {
+                coolAnchor = sample.controlTemp
             }
+            var desired = fan.computeTarget(temp: coolAnchor, curve: curve, state: state)
+            if sample.controlTemp >= 95 { desired = state.maxRPM }
             let smoothed = fan.smoothTarget(desired: desired, previousTarget: holdingRPM ?? state.targetRPM,
                                             elapsed: elapsed)
             holdingRPM = smoothed
@@ -139,6 +141,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self?.config.profile = p
                 self?.config.save()
                 self?.holdingRPM = nil
+                self?.coolAnchor = 0
                 self?.rebuildMenu()
                 self?.tick()
             }, checked: config.profile == p, to: profileMenu)
@@ -175,6 +178,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 for option in options {
                     add(String(format: "%g", option), handler: { [weak self] in
                         self?.config.set(option, for: field, in: p)
+                        self?.coolAnchor = 0
+                        self?.holdingRPM = nil
                         self?.rebuildMenu()
                         self?.tick()
                     }, checked: abs(current - option) < 0.5, to: fieldMenu)

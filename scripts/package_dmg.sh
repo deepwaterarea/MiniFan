@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 set -euo pipefail
 ROOT="${0:A:h:h}"
-VERSION="0.1.0"
+VERSION="0.1.1"
 DIST="$ROOT/dist"
 STAGE="$ROOT/.build/dmg-stage"
 

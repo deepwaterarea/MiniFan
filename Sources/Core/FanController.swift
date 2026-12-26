@@ -11,11 +11,12 @@ struct CurveConfig: Codable {
     static let quiet = CurveConfig(startTemp: 60, startRPM: 1199, maxTemp: 85, maxRPM: 4000)
     static let performance = CurveConfig(startTemp: 50, startRPM: 2000, maxTemp: 80, maxRPM: 6500)
 
-    func target(for temp: Double, minRPM: Double, maxRPM: Double) -> Double {
+    func target(for temp: Double, minRPM: Double, maxRPM hardwareMax: Double) -> Double {
         let span = max(1.0, maxTemp - startTemp)
         let ratio = min(1.0, max(0.0, (temp - startTemp) / span))
+        // Interpolate to the curve's own ceiling, then clamp to hardware limits.
         let raw = startRPM + ratio * (maxRPM - startRPM)
-        return min(maxRPM, max(minRPM, raw))
+        return min(hardwareMax, max(minRPM, raw))
     }
 }
 
