@@ -12,6 +12,8 @@ struct AppConfig: Codable {
     var profile: FanProfile = .auto
     var quiet: CurveConfig = .quiet
     var performance: CurveConfig = .performance
+    /// nil = never toggled (default on); false = user turned it off
+    var launchAtLogin: Bool?
 
     static let startTemps: [Double] = [45, 50, 55, 60, 65, 70]
     static let maxTemps: [Double] = [75, 80, 85, 90, 95]

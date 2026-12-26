@@ -19,12 +19,13 @@ macOS 菜单栏风扇控制小工具，为 Apple Silicon 打造。纯 Swift + C�
 - **参数可调**：静音、性能的起转温度、起转转速、上限温度、上限转速都在菜单里按档位选择，存 `~/Library/Application Support/MiniFan/config.json`
 - **防抖与兜底**：降温滞回 2.5°C、转速变化限速 300 RPM/s、传感器 95°C 无条件拉满、退出与休眠恢复自动
 - **低权限面**：特权 helper 只开放 `set <rpm>` / `auto` / `status` 三个操作，转速在 helper 内钳制到硬件上下限（`F0Mn`–`F0Mx`）
+- **开机自启动**：首次启动自动注册系统登录项（`SMAppService`），菜单里可随时关；注册失败时退回 `~/Library/LaunchAgents` 的 LaunchAgent
 
 ## 安装
 
 **方式一：pkg 安装包（推荐）**
 
-1. 双击 `MiniFan-0.1.3.pkg`
+1. 双击 `MiniFan-0.1.4.pkg`
 2. 点「继续」→「安装」，输入一次管理员密码
 3. 安装器会把 `MiniFan.app` 放进「应用程序」，同时把特权 helper 装到 `/Library/PrivilegedHelperTools/com.minifan.smcwrite`
 4. 从「应用程序」打开 MiniFan，菜单栏出现风扇图标
@@ -32,7 +33,7 @@ macOS 菜单栏风扇控制小工具，为 Apple Silicon 打造。纯 Swift + C�
 
 **方式二：DMG 压缩包**
 
-1. 打开 `MiniFan-0.1.3.dmg`，把 `MiniFan.app` 拖进「应用程序」
+1. 打开 `MiniFan-0.1.4.dmg`，把 `MiniFan.app` 拖进「应用程序」
 2. 双击 `双击我输入密码.command` 安装特权 helper；或终端执行：
    ```sh
    sudo install -o root -g wheel -m 4755 com.minifan.smcwrite /Library/PrivilegedHelperTools/com.minifan.smcwrite
@@ -50,6 +51,7 @@ macOS 菜单栏风扇控制小工具，为 Apple Silicon 打造。纯 Swift + C�
 | 档位 | 自动 / 静音 / 性能 / 全速 |
 | 读数模式 | 平均 / 最热 |
 | 静音参数、性能参数 | 各自 4 个子项：起转温度、起转转速、上限温度、上限转速 |
+| 开机自启动 | 勾选即开机自动运行，再点一下取消 |
 | 退出（恢复自动） | 退出并把风扇交还系统 |
 
 ## 从源码构建
@@ -58,8 +60,8 @@ macOS 菜单栏风扇控制小工具，为 Apple Silicon 打造。纯 Swift + C�
 
 ```sh
 zsh scripts/build.sh            # 编译并生成 build/MiniFan.app
-zsh scripts/package_pkg.sh      # 打包 dist/MiniFan-0.1.3.pkg
-zsh scripts/package_dmg.sh      # 打包 dist/MiniFan-0.1.3.dmg
+zsh scripts/package_pkg.sh      # 打包 dist/MiniFan-0.1.4.pkg
+zsh scripts/package_dmg.sh      # 打包 dist/MiniFan-0.1.4.dmg
 ```
 
 源码结构：

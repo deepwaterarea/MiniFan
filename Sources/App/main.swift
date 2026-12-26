@@ -39,6 +39,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             barView.autoresizingMask = [.width, .height]
             button.addSubview(barView)
         }
+        // 默认开启开机自启动；用户手动关掉后不再强制注册
+        if config.launchAtLogin ?? true {
+            _ = LaunchAtLogin.enable()
+        }
         rebuildMenu()
         startLoop()
 
@@ -195,6 +199,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         m.addItem(NSMenuItem.separator())
+        add("开机自启动", handler: { [weak self] in
+            guard let self else { return }
+            if LaunchAtLogin.isEnabled {
+                LaunchAtLogin.disable()
+                self.config.launchAtLogin = false
+            } else {
+                let ok = LaunchAtLogin.enable()
+                self.config.launchAtLogin = ok
+            }
+            self.config.save()
+            self.rebuildMenu()
+        }, checked: LaunchAtLogin.isEnabled, to: m)
         add(fan?.helperInstalled == true ? "退出（恢复自动）" : "退出", handler: {
             NSApp.terminate(nil)
         }, to: m)
@@ -226,6 +242,7 @@ if CommandLine.arguments.contains("--status") {
                      max(s.pacc.average, s.gpuSoc.average), max(s.pacc.peak, s.gpuSoc.peak)))
         print(String(format: "风扇 %.0f RPM (目标 %.0f, 范围 %.0f-%.0f, 手动=%@)",
                      f.currentRPM, f.targetRPM, f.minRPM, f.maxRPM, f.isManual ? "YES" : "NO"))
+        print("开机自启动: \(LaunchAtLogin.isEnabled ? "ON" : "OFF")")
     } else {
         print("sensor read failed")
     }

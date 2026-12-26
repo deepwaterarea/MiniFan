@@ -1,26 +1,33 @@
-## MiniFan v0.1.3
+## MiniFan v0.1.4
 
 macOS 菜单栏风扇控制小工具，给 Apple Silicon 用。纯 Swift + C，不依赖 Qt，App 体积约 170 KB，常驻内存 40 MB 左右。
 
 菜单栏一枚旋转的小风扇：上行温度，下行真实转速（纯数字）。点开切档位、改曲线。
 
-### 本版更新（v0.1.2 → v0.1.3）
+### 本版更新（v0.1.4）
 
-- 新增 pkg 安装包：双击 `MiniFan-0.1.3.pkg`，点「继续」→「安装」，输入一次管理员密码，自动把 App 装进「应用程序」并把特权 helper 装到 `/Library/PrivilegedHelperTools/`
-- 原来拖动 App 加脚本的 DMG 方式仍然保留，随附件一起提供
+- 新增开机自启动：打开一次后自动注册系统登录项，下次开机直接出现在菜单栏
+- 菜单新增「开机自启动」开关，随时可以关掉
+- 构建流程补上 ad-hoc 签名，安装包重新打包
+
+### 此前更新
+
+- v0.1.3：新增 pkg 安装包，双击装 App 和特权 helper
+- v0.1.2：DMG 内安装脚本更名为「双击我输入密码.command」
+- v0.1.1：修复曲线终点与降温滞回
 
 ### 安装
 
 **方式一：pkg 安装包（推荐）**
 
-1. 下载 `MiniFan-0.1.3.pkg`，双击打开
+1. 下载 `MiniFan-0.1.4.pkg`，双击打开
 2. 点「继续」→「安装」，输入一次管理员密码
 3. 安装完成后从「应用程序」打开 MiniFan，菜单栏出现风扇图标
 4. 之前装过 Macs Fan Control 等其他风扇控制软件，先退出它，避免抢 SMC
 
 **方式二：DMG**
 
-1. 下载 `MiniFan-0.1.3.dmg` 并打开
+1. 下载 `MiniFan-0.1.4.dmg` 并打开
 2. 把 `MiniFan.app` 拖进「应用程序」
 3. 双击 `双击我输入密码.command`，输入一次管理员密码安装特权 helper
    - 也可以终端执行：
@@ -59,11 +66,11 @@ macOS 菜单栏风扇控制小工具，给 Apple Silicon 用。纯 Swift + C，�
 ### 校验
 
 ```
-SHA-256  MiniFan-0.1.3.pkg
-0d3a70bf8a2c58ab1e671c222ce36651b0e9960b05a18a5f4c31130f217a359e
+SHA-256  MiniFan-0.1.4.pkg
+6462f6898281b3c8d2e5e276ce2f6f2618ee2573f4a7b694d5d3217af7d61168
 
-SHA-256  MiniFan-0.1.3.dmg
-5b1d3eeb40138fe01b9b40edc924fb4d4c8b4cd14666d2cb87d15d92eaf6216e
+SHA-256  MiniFan-0.1.4.dmg
+c02cbfa7ece3fbd07b03cb8343128aa9204a07df6392520edfdf7f686f2b79ce
 ```
 
 ### 说明

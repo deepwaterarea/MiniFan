@@ -18,6 +18,7 @@ swiftc -O -target arm64-apple-macosx14.0 -sdk "$SDK" -module-cache-path "$CACHE"
   "$ROOT/Sources/Core/ThermalReader.swift" \
   "$ROOT/Sources/Core/FanController.swift" \
   "$ROOT/Sources/Core/Config.swift" \
+  "$ROOT/Sources/Core/LaunchAtLogin.swift" \
   "$ROOT/Sources/App/MenuBarView.swift" \
   "$ROOT/Sources/App/main.swift" \
   -o "$BUILD/MiniFan"
@@ -53,4 +54,6 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 </dict>
 </plist>
 PLIST
+echo "[5/5] Ad-hoc codesign"
+codesign --force --sign - "$APP" >/dev/null 2>&1 || true
 echo "Build OK: $APP  $BUILD/com.minifan.smcwrite"

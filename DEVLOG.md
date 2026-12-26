@@ -96,3 +96,9 @@
 - 新增 pkg 安装包（`scripts/package_pkg.sh`，用 pkgbuild）：payload 直接放 `Applications/MiniFan.app` 和 `Library/PrivilegedHelperTools/com.minifan.smcwrite`，postinstall 脚本负责 `chown root:wheel`、`chmod 4755`，并结束正在运行的旧实例
 - 双击 pkg 进入系统安装器，自动要求管理员密码；DMG 方式保留为备选
 - 修复 `package_dmg.sh` 清空整个 `dist/` 的问题，现在只清 staging 目录
+
+### v0.1.4
+
+- 新增开机自启动：`Sources/Core/LaunchAtLogin.swift`，默认首次启动用 `SMAppService.mainApp.register()` 注册系统登录项，失败退回 `~/Library/LaunchAgents/com.minifan.app.plist`；菜单新增「开机自启动」开关（`config.launchAtLogin`，可选字段兼容旧配置）
+- `build.sh` 在打包 App 后加 ad-hoc `codesign`；`--status` 输出是否已注册开机自启
+- 实测：装到 /Applications 后启动，`--status` 显示「开机自启动: ON」，`sfltool dumpbtm` 出现 `2.com.minifan.app`（/Applications/MiniFan.app），未使用 LaunchAgent 回退
