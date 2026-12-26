@@ -1,0 +1,8 @@
+.build/
+build/
+dist/
+Resources/AppIcon.iconset/
+Resources/icon_preview_1024.png
+.DS_Store
+
+GITHUB_PUBLISH.md
