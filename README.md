@@ -22,13 +22,22 @@ macOS 菜单栏风扇控制小工具，为 Apple Silicon 打造。纯 Swift + C�
 
 ## 安装
 
-1. 打开 DMG，把 `MiniFan.app` 拖进「应用程序」
-2. 双击 DMG 里的 `双击我输入密码.command` 安装特权 helper（会要求输入一次管理员密码）；或终端执行：
+**方式一：pkg 安装包（推荐）**
+
+1. 双击 `MiniFan-0.1.3.pkg`
+2. 点「继续」→「安装」，输入一次管理员密码
+3. 安装器会把 `MiniFan.app` 放进「应用程序」，同时把特权 helper 装到 `/Library/PrivilegedHelperTools/com.minifan.smcwrite`
+4. 从「应用程序」打开 MiniFan，菜单栏出现风扇图标
+5. 之前装过 Macs Fan Control 之类风扇控制软件，先退出它，避免两边抢 SMC
+
+**方式二：DMG 压缩包**
+
+1. 打开 `MiniFan-0.1.3.dmg`，把 `MiniFan.app` 拖进「应用程序」
+2. 双击 `双击我输入密码.command` 安装特权 helper；或终端执行：
    ```sh
    sudo install -o root -g wheel -m 4755 com.minifan.smcwrite /Library/PrivilegedHelperTools/com.minifan.smcwrite
    ```
-3. 打开 MiniFan，菜单栏出现图标
-4. 如果之前装过 Macs Fan Control 之类风扇控制软件，先退出它，避免两边抢 SMC
+3. 打开 MiniFan
 
 没装 helper 时程序仍能启动和显示温度、转速，但切档位控速不会生效。
 
@@ -49,7 +58,8 @@ macOS 菜单栏风扇控制小工具，为 Apple Silicon 打造。纯 Swift + C�
 
 ```sh
 zsh scripts/build.sh            # 编译并生成 build/MiniFan.app
-zsh scripts/package_dmg.sh      # 打包 dist/MiniFan-0.1.2.dmg
+zsh scripts/package_pkg.sh      # 打包 dist/MiniFan-0.1.3.pkg
+zsh scripts/package_dmg.sh      # 打包 dist/MiniFan-0.1.3.dmg
 ```
 
 源码结构：

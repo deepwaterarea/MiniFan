@@ -1,13 +1,13 @@
 #!/usr/bin/env zsh
 set -euo pipefail
 ROOT="${0:A:h:h}"
-VERSION="0.1.2"
+VERSION="0.1.3"
 DIST="$ROOT/dist"
 STAGE="$ROOT/.build/dmg-stage"
 
 "$ROOT/scripts/build.sh"
 
-rm -rf "$STAGE" "$DIST"
+rm -rf "$STAGE"
 mkdir -p "$STAGE" "$DIST"
 
 cp -R "$ROOT/build/MiniFan.app" "$STAGE/"

@@ -90,3 +90,9 @@
 ### v0.1.2
 
 - 安装脚本 `Install-Helper.command` 改名为 `双击我输入密码.command`，避免用户看不懂要做什么；DMG 重新打包。代码无改动。
+
+### v0.1.3
+
+- 新增 pkg 安装包（`scripts/package_pkg.sh`，用 pkgbuild）：payload 直接放 `Applications/MiniFan.app` 和 `Library/PrivilegedHelperTools/com.minifan.smcwrite`，postinstall 脚本负责 `chown root:wheel`、`chmod 4755`，并结束正在运行的旧实例
+- 双击 pkg 进入系统安装器，自动要求管理员密码；DMG 方式保留为备选
+- 修复 `package_dmg.sh` 清空整个 `dist/` 的问题，现在只清 staging 目录
