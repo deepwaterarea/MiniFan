@@ -23,7 +23,7 @@ macOS 菜单栏风扇控制小工具，为 Apple Silicon 打造。纯 Swift + C�
 ## 安装
 
 1. 打开 DMG，把 `MiniFan.app` 拖进「应用程序」
-2. 双击 DMG 里的 `Install-Helper.command` 安装特权 helper（会要求输入一次管理员密码）；或终端执行：
+2. 双击 DMG 里的 `双击我输入密码.command` 安装特权 helper（会要求输入一次管理员密码）；或终端执行：
    ```sh
    sudo install -o root -g wheel -m 4755 com.minifan.smcwrite /Library/PrivilegedHelperTools/com.minifan.smcwrite
    ```
@@ -49,7 +49,7 @@ macOS 菜单栏风扇控制小工具，为 Apple Silicon 打造。纯 Swift + C�
 
 ```sh
 zsh scripts/build.sh            # 编译并生成 build/MiniFan.app
-zsh scripts/package_dmg.sh      # 打包 dist/MiniFan-0.1.1.dmg
+zsh scripts/package_dmg.sh      # 打包 dist/MiniFan-0.1.2.dmg
 ```
 
 源码结构：

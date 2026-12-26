@@ -1,10 +1,14 @@
-## MiniFan v0.1.1
+## MiniFan v0.1.2
 
 macOS 菜单栏风扇控制小工具，给 Apple Silicon 用。纯 Swift + C，不依赖 Qt，App 体积约 170 KB，常驻内存 40 MB 左右。
 
 菜单栏一枚旋转的小风扇：上行温度，下行真实转速（纯数字）。点开切档位、改曲线。
 
-### 本版更新（v0.1.0 → v0.1.1）
+### 本版更新（v0.1.1 → v0.1.2）
+
+- 安装脚本改名为 `双击我输入密码.command`，双击后输入一次管理员密码即装好特权 helper
+
+### v0.1.1 更新
 
 - 修复曲线终点误用硬件上限 7199 的问题：静音/性能档设置的「上限转速」现在真正生效，不再一路冲向 7199
 - 修复降温滞回把转速锁在历史高温对应值上的问题：温度回落 2.5°C 后转速会跟着降下来
@@ -12,9 +16,9 @@ macOS 菜单栏风扇控制小工具，给 Apple Silicon 用。纯 Swift + C，�
 
 ### 安装
 
-1. 下载 `MiniFan-0.1.1.dmg` 并打开
+1. 下载 `MiniFan-0.1.2.dmg` 并打开
 2. 把 `MiniFan.app` 拖进「应用程序」
-3. 双击 `Install-Helper.command`，输入一次管理员密码安装特权 helper
+3. 双击 `双击我输入密码.command`，输入一次管理员密码安装特权 helper
    - 也可以终端执行：
      ```sh
      sudo install -o root -g wheel -m 4755 com.minifan.smcwrite /Library/PrivilegedHelperTools/com.minifan.smcwrite
@@ -52,8 +56,8 @@ macOS 菜单栏风扇控制小工具，给 Apple Silicon 用。纯 Swift + C，�
 ### 校验
 
 ```
-SHA-256  MiniFan-0.1.1.dmg
-bf70e595bd997c2b719cc8d48e147ae332be937afd11cdf72b5aa471f87efa9f
+SHA-256  MiniFan-0.1.2.dmg
+2ee529e34fc236922ad00e904db09a278b542dc540d0979f4f31af9b524c86eb
 ```
 
 ### 说明
